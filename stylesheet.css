@@ -1,5 +1,60 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Preserve theme colors when the session does not specify a variant. */
-#notification-container .notification-banner {
-    border-radius: 0 0 1.4em 1.4em;
+/* Reserve 14px for each shoulder and 14px of breathing room inside it.
+ * Both states have the same width, header height and close target. */
+#notification-container .notification-banner.gni-banner {
+    width: 22em;
+    min-height: 0;
+    margin: 0;
+    padding: 6px 28px 10px;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+#notification-container .gni-banner .message-header {
+    min-height: 30px;
+    padding: 0;
+    spacing: 10px;
+}
+
+#notification-container .gni-banner .message-header-content {
+    min-height: 0;
+    padding: 0;
+}
+
+#notification-container .gni-banner .message-source-icon {
+    icon-size: 16px;
+}
+
+#notification-container .gni-banner .gni-title {
+    font-weight: bold;
+    text-align: center;
+}
+
+#notification-container .gni-banner .message-close-button {
+    margin: 0;
+    padding: 6px;
+    border-radius: 99px;
+}
+
+#notification-container .gni-banner .message-box {
+    margin: 0;
+    padding: 8px 0 4px;
+    spacing: 10px;
+}
+
+#notification-container .gni-banner .message-icon {
+    margin: 0;
+    icon-size: 32px;
+}
+
+#notification-container .gni-banner .message-icon.message-themed-icon {
+    min-width: 32px;
+    min-height: 32px;
+    icon-size: 16px;
+}
+
+#notification-container .gni-banner .message-action-bin {
+    padding: 6px 0 4px;
 }

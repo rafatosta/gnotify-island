@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
-  <!-- The two concave shoulders meet the top bar tangentially.
-       Keep the middle strips flat so the Shell can stretch them. -->
-  <path fill="#000000" d="M0 0 H80 C73 0 71 7 71 14 V64
-    A16 16 0 0 1 55 80 H25 A16 16 0 0 1 9 64 V14 C9 7 7 0 0 0 Z"/>
-</svg>

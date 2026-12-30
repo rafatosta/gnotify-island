@@ -1,12 +1,12 @@
 {
   "uuid": "gnotify-island@rtosta.com",
   "name": "GNotify Island",
-  "description": "Dá aos avisos do GNOME o formato de uma ilha integrada à barra superior. Mantém o conteúdo e os controles originais de cada notificação.",
+  "description": "Mostra o ícone, o título e o botão de fechar abaixo do relógio. Passe o ponteiro sobre a notificação para ver a mensagem e as ações do aplicativo.",
   "shell-version": [
     "50",
     "51"
   ],
-  "version": 3,
-  "version-name": "0.2.1",
+  "version": 4,
+  "version-name": "0.3.0",
   "url": "https://github.com/rafatosta/gnotify-island"
 }

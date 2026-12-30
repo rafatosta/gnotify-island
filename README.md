@@ -1,13 +1,13 @@
 # GNotify Island
 
-O GNotify Island dá às notificações do GNOME o formato de uma ilha que se une à barra superior por duas curvas suaves. Você continua vendo o aplicativo, o título, a mensagem e o botão de fechar.
+O GNotify Island mostra cada aviso em uma pequena ilha abaixo do relógio. À primeira vista, você vê apenas o ícone do aplicativo, o título e o botão de fechar.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/aviso-claro.webp">
-  <img src="docs/aviso.webp" alt="Notificação do Calendário com um lembrete de reunião abaixo do relógio">
+  <img src="docs/aviso.webp" alt="Ícone do Calendário, título Reunião em 10 minutos e botão de fechar">
 </picture>
 
-Passe o ponteiro sobre o aviso para ver mais detalhes e as ações que o aplicativo oferece.
+**Passe o ponteiro sobre a ilha** para ver o aviso completo e as ações do aplicativo. O botão de fechar fica no mesmo lugar.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/acoes-claro.webp">
@@ -16,13 +16,13 @@ Passe o ponteiro sobre o aviso para ver mais detalhes e as ações que o aplicat
 
 *Prévias ilustrativas dos temas claro e escuro. Os botões disponíveis dependem do aplicativo.*
 
-**Só o visual muda.** O GNOME continua decidindo quando o aviso aparece, por quanto tempo fica na tela e como ele se expande. Seus atalhos, sons, histórico e preferências de **Não perturbe** continuam valendo.
+O GNOME continua controlando a exibição e a duração dos avisos. Os alertas que o GNOME já abre por inteiro, como os críticos, continuam aparecendo expandidos. Seus atalhos, sons, histórico e preferências de **Não perturbe** continuam valendo.
 
 Para rever os avisos, clique no relógio ou pressione **Super + V**.
 
 ## Instalar ou atualizar
 
-Você precisa do **GNOME 50 ou 51**. Se já instalou a extensão, siga os mesmos passos para atualizar.
+Você precisa do **GNOME 50 ou 51**. Para atualizar, use a nova pasta extraída do ZIP e siga os mesmos passos.
 
 1. [Baixe o GNotify Island em ZIP](https://github.com/rafatosta/gnotify-island/archive/refs/heads/main.zip) e extraia o arquivo.
 2. Abra a pasta **gnotify-island-main**, clique com o botão direito em um espaço vazio e escolha **Abrir no terminal**.
@@ -45,7 +45,7 @@ gnome-extensions enable gnotify-island@rtosta.com
 Com o modo **Não perturbe** desligado, envie um lembrete de teste pelo terminal. Passe o ponteiro sobre o aviso para ver os detalhes.
 
 ```sh
-notify-send -i x-office-calendar "Reunião em 10 minutos" "Planejamento da semana · 14h"
+notify-send -a Calendário -i x-office-calendar "Reunião em 10 minutos" "Planejamento da semana · 14h"
 ```
 
 ## Desinstalar
