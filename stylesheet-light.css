@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Paint the space around the native banner without changing its allocation.
+ * Lower corners follow the DriveSync island. Keep native text, buttons,
+ * focus indicators and all input regions under GNOME Shell's control. */
+#notification-container {
+    background-color: #fafafb;
+    border-radius: 0 0 1.4em 1.4em;
+}
+
+#notification-container .notification-banner {
+    background-color: transparent;
+    border-radius: 0 0 1.2em 1.2em;
+}

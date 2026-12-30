@@ -6,7 +6,7 @@ uuid='gnotify-island@rtosta.com'
 src=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 data=${XDG_DATA_HOME:-"$HOME/.local/share"}
 dest="$data/gnome-shell/extensions/$uuid"
-files=(extension.js island.js metadata.json stylesheet.css LICENSE)
+files=(extension.js metadata.json stylesheet.css stylesheet-dark.css stylesheet-light.css LICENSE)
 
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 
@@ -35,6 +35,8 @@ install_island() {
     for file in "${files[@]}"; do
         install -m 0644 -T -- "$src/$file" "$dest/$file"
     done
+    # Retire the old banner implementation when upgrading from 0.1.0.
+    rm -f -- "$dest/island.js"
     printf '%s\n' "GNotify Island instalado na sua conta." \
         "Encerre a sessão e entre novamente. Abra Extensões e ative GNotify Island." \
         "Se preferir, depois de entrar, execute o comando abaixo." \
@@ -52,6 +54,7 @@ remove_island() {
     for file in "${files[@]}"; do
         rm -f -- "$dest/$file"
     done
+    rm -f -- "$dest/island.js"
     rmdir -- "$dest" 2>/dev/null || echo "Outros arquivos na pasta foram preservados."
     echo "GNotify Island removido da sua conta."
 }

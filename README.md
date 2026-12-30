@@ -1,20 +1,22 @@
 # GNotify Island
 
-O GNotify Island reúne o ícone do aplicativo e o título de cada notificação em uma pequena ilha abaixo do relógio do GNOME.
+O GNotify Island dá às notificações do GNOME o formato de uma ilha integrada à barra superior. Você continua vendo o aplicativo, o título, a mensagem e o botão de fechar.
 
-![Ilustração de um lembrete de reunião na ilha compacta, abaixo do relógio](docs/compacta.webp)
+![Ilustração de um lembrete de reunião abaixo do relógio do GNOME](docs/aviso.webp)
 
-**Passe o ponteiro sobre a ilha** para ler a mensagem e usar as ações que o aplicativo oferece. Quando o aviso desaparece, a barra volta ao normal.
+Passe o ponteiro sobre o aviso para ver mais detalhes e as ações que o aplicativo oferece.
 
-![Ilustração do lembrete aberto com o horário da reunião e as opções Adiar e Abrir](docs/aberta.webp)
+![Ilustração do mesmo lembrete com as ações Adiar e Abrir](docs/acoes.webp)
 
-*As imagens são ilustrativas. As cores acompanham o tema e os botões variam conforme o aplicativo.*
+*Imagens ilustrativas. A aparência e as ações disponíveis variam conforme o tema e o aplicativo.*
 
-Para rever os avisos, clique no relógio ou pressione **Super + V**. O modo **Não perturbe** continua funcionando e os alertas críticos aparecem por inteiro.
+**Só o visual muda.** O GNOME continua decidindo quando o aviso aparece, por quanto tempo fica na tela e como ele se expande. Seus atalhos, sons, histórico e preferências de **Não perturbe** continuam valendo.
 
-## Instalar
+Para rever os avisos, clique no relógio ou pressione **Super + V**.
 
-Você precisa do **GNOME 50 ou 51**. A extensão funciona sozinha, sem precisar instalar o DriveSync.
+## Instalar ou atualizar
+
+Você precisa do **GNOME 50 ou 51**. Se já instalou a extensão, siga os mesmos passos para atualizar.
 
 1. [Baixe o GNotify Island em ZIP](https://github.com/rafatosta/gnotify-island/archive/refs/heads/main.zip) e extraia o arquivo.
 2. Abra a pasta **gnotify-island-main**, clique com o botão direito em um espaço vazio e escolha **Abrir no terminal**.
