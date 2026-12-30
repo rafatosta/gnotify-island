@@ -1,20 +1,34 @@
 # GNotify Island
 
-O GNotify Island mostra cada aviso em uma pequena ilha abaixo do relógio. À primeira vista, você vê apenas o ícone do aplicativo, o título e o botão de fechar.
+O GNotify Island mostra os avisos em uma linha abaixo do relógio. **Passe o ponteiro sobre a ilha** para ver a mensagem e as ações do aplicativo. Ao retirar o ponteiro, o aviso volta a uma linha.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/aviso-claro.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/aviso.webp">
+  <source media="(prefers-color-scheme: light)" srcset="docs/ilha-claro.webp">
+  <img src="docs/ilha.webp" alt="O lembrete de reunião se expande quando o ponteiro entra na ilha e volta a uma linha quando ele sai.">
+</picture>
+
+<details>
+<summary>Ver as duas imagens sem animação</summary>
+
+**Com o ponteiro fora da ilha**, aparecem apenas o ícone do aplicativo, o título e o botão de fechar.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/aviso-claro.webp">
   <img src="docs/aviso.webp" alt="Ícone do Calendário, título Reunião em 10 minutos e botão de fechar">
 </picture>
 
-**Passe o ponteiro sobre a ilha** para ver o aviso completo e as ações do aplicativo. Ao retirar o ponteiro, o aviso volta a uma linha. Enquanto estiver na tela, você pode expandi-lo de novo.
+**Com o ponteiro sobre a ilha**, aparecem os detalhes e as ações disponíveis.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/acoes-claro.webp">
   <img src="docs/acoes.webp" alt="Lembrete de reunião expandido com os botões Adiar e Abrir">
 </picture>
 
-*Prévias ilustrativas dos temas claro e escuro. Os botões disponíveis dependem do aplicativo.*
+</details>
+
+*Prévias ilustrativas. Os botões disponíveis dependem do aplicativo.*
 
 O GNOME continua controlando a exibição e a duração dos avisos. Os alertas que o GNOME já abre por inteiro, como os críticos, continuam aparecendo expandidos. Seus atalhos, sons, histórico e preferências de **Não perturbe** continuam valendo.
 
