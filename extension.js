@@ -5,6 +5,7 @@ import St from 'gi://St';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {Urgency} from 'resource:///org/gnome/shell/ui/messageTray.js';
 
 // Draw the DriveSync-style shoulders and rounded base at the actual allocation.
 // No stretched texture or border slices can overlap on a short, scaled banner.
@@ -52,7 +53,7 @@ function findChild(parent, style) {
 
 // The banner is a native St.Button. Never replace its children or its close
 // button. The one extra label is plain text, non-reactive and temporary.
-function compact(banner, header, metadata, body) {
+function attachSummary(bin, banner, header, metadata, body) {
     const label = new St.Label({
         style_class: 'gni-title',
         x_expand: true,
@@ -71,23 +72,42 @@ function compact(banner, header, metadata, body) {
     update();
     header.insert_child_above(label, metadata);
     const changed = banner.connect('notify::title', update);
-    let expanded = banner.connect('expanded', restore);
-    metadata.hide();
-    body.hide();
-
-    // GNOME decides when to expand (pointer, keyboard or application policy).
-    // Reveal its existing content and actions without firing any input events.
-    function restore() {
-        if (!expanded)
-            return;
-        banner.disconnect(changed);
-        banner.disconnect(expanded);
-        expanded = 0;
+    let openedByHover = false;
+    function showSummary() {
+        openedByHover = false;
+        metadata.hide();
+        body.hide();
+        label.show();
+    }
+    const expanded = banner.connect('expanded', () => {
+        openedByHover = bin.hover;
+        label.hide();
         metadata.show();
         body.show();
-        label.destroy();
-    }
-    return restore;
+    });
+    const unexpanded = banner.connect('unexpanded', showSummary);
+    showSummary();
+
+    return {
+        leave() {
+            const notification = banner.notification;
+            if (!openedByHover || !banner.expanded || !notification ||
+                notification.urgency === Urgency.CRITICAL ||
+                notification.source?.policy?.forceExpanded)
+                return;
+            // Finish synchronously so a quick re-entry can expand again.
+            // Shell still handles hover, focus, timeouts and dismissal.
+            banner.unexpand(false);
+        },
+        restore() {
+            banner.disconnect(changed);
+            banner.disconnect(expanded);
+            banner.disconnect(unexpanded);
+            metadata.show();
+            body.show();
+            label.destroy();
+        },
+    };
 }
 
 export default class GNotifyIsland extends Extension {
@@ -96,6 +116,11 @@ export default class GNotifyIsland extends Extension {
         if (!bin)
             throw new Error('GNotify Island: área de notificações indisponível.');
         this._bin = bin;
+        // Track the whole banner so crossing a button never collapses it.
+        this._hover = bin.connect('notify::hover', () => {
+            if (!bin.hover)
+                this._active?.summary?.leave();
+        });
         this._added = bin.connect('child-added', (_bin, child) => {
             if (child !== Main.messageTray._banner)
                 return;
@@ -132,7 +157,7 @@ export default class GNotifyIsland extends Extension {
         banner.add_style_class_name('gni-banner');
         this._active.destroyId = banner.connect('destroy', () => this._clear(true));
         if (!banner.expanded)
-            this._active.restore = compact(banner, header, metadata, body);
+            this._active.summary = attachSummary(this._bin, banner, header, metadata, body);
     }
 
     _clear(destroying = false) {
@@ -140,11 +165,11 @@ export default class GNotifyIsland extends Extension {
         if (!active)
             return;
         this._active = null;
-        const {banner, surface, destroyId, restore} = active;
+        const {banner, surface, destroyId, summary} = active;
         if (!destroying) {
             if (destroyId)
                 banner.disconnect(destroyId);
-            restore?.();
+            summary?.restore();
             banner.remove_style_class_name('gni-banner');
         }
         surface.destroy();
@@ -154,6 +179,7 @@ export default class GNotifyIsland extends Extension {
         if (!this._bin)
             return;
         this._bin.disconnect(this._added);
+        this._bin.disconnect(this._hover);
         Main.panel.disconnect(this._panelChanged);
         this._clear();
         this._bin = null;

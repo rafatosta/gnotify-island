@@ -63,11 +63,17 @@ class Actor {
 }
 
 function session() {
-    const bin = new Actor();
+    const bin = new Actor({hover: false});
+    bin.setHover = hover => {
+        if (bin.hover === hover)
+            return;
+        bin.hover = hover;
+        bin.emit('notify::hover');
+    };
     const panel = new Actor();
     const tray = {_bannerBin: bin};
     const env = {
-        Main: {messageTray: tray, panel}, Extension: class {},
+        Main: {messageTray: tray, panel}, Extension: class {}, Urgency: {CRITICAL: 3},
         St: {DrawingArea: Actor, Label: Actor},
         Clutter: {ActorAlign: {CENTER: 2, FILL: 0}}, Pango: {EllipsizeMode: {END: 3}},
         console: {error: (message, error) => { throw error; }},
@@ -76,7 +82,7 @@ function session() {
     extension.enable();
     function notify({unknown = false, expanded = false} = {}) {
         const banner = new Actor({title: 'Reunião\n em 10 minutos', expanded,
-            notification: {source: {title: 'Calendário'}}});
+            notification: {urgency: 1, source: {title: 'Calendário', policy: {forceExpanded: false}}}});
         const box = banner.append('box');
         const header = box.append('message-header');
         const icon = header.append('message-source-icon');
@@ -85,6 +91,19 @@ function session() {
         const close = header.append('message-close-button');
         const body = box.append(unknown ? 'other' : 'message-box');
         const actions = box.append('message-action-bin', {visible: expanded});
+        banner.expand = () => {
+            if (banner.expanded)
+                return;
+            banner.expanded = true;
+            actions.show();
+            banner.emit('expanded');
+        };
+        banner.unexpand = animate => {
+            assert.equal(animate, false);
+            actions.hide();
+            banner.expanded = false;
+            banner.emit('unexpanded');
+        };
         tray._banner = banner;
         bin.insert(banner, 0);
         return {banner, header, icon, metadata, close, body, actions};
@@ -111,15 +130,73 @@ test('one-line summary keeps the original icon and close button; Shell expands i
     banner.title = '';
     banner.emit('notify::title');
     assert.equal(label.text, 'Calendário');
-    actions.show();
-    banner.expanded = true;
-    banner.emit('expanded');
+    bin.setHover(true);
+    banner.expand();
     assert.deepEqual(visible(), [icon, metadata, close]);
-    assert.ok(body.visible && actions.visible && !label.parent);
+    assert.ok(body.visible && actions.visible && !label.visible);
     assert.equal(close.listeners.size, 0);
     extension.disable();
+    assert.ok(!label.parent && body.visible && actions.visible && metadata.visible);
     assert.deepEqual(bin.children, [banner]);
     assert.equal(banner.listeners.size, 0);
+});
+
+test('leaving returns to one line and rapid re-entry uses the same controls', () => {
+    const {bin, extension, notify} = session();
+    const {banner, header, icon, close, metadata, body, actions} = notify();
+    const label = header.get_children().find(c => c.has_style_class_name('gni-title'));
+    const listeners = banner.listeners.size;
+    for (let n = 0; n < 20; n++) {
+        bin.setHover(true);
+        assert.ok(label.visible); // Wait for GNOME to expand.
+        banner.expand();
+        banner.title = 'Minutos restantes ' + (20 - n);
+        banner.emit('notify::title');
+        close.emit('notify::hover');
+        assert.ok(body.visible && metadata.visible && actions.visible && !label.visible);
+        bin.setHover(false);
+        assert.ok(!banner.expanded && !body.visible && !metadata.visible && !actions.visible);
+        assert.deepEqual(header.get_children().filter(c => c.visible), [icon, label, close]);
+        assert.equal(label.text, banner.title);
+        assert.equal(banner.listeners.size, listeners);
+    }
+    extension.disable();
+    assert.ok(body.visible && metadata.visible && !actions.visible);
+    assert.equal(bin.listeners.size, 0);
+});
+
+test('keyboard, critical and forced expansions survive pointer exit', () => {
+    const {bin, extension, notify} = session();
+    for (const mode of ['keyboard', 'critical', 'forced']) {
+        const {banner, body, actions} = notify();
+        if (mode === 'critical')
+            banner.notification.urgency = 3;
+        if (mode === 'forced')
+            banner.notification.source.policy.forceExpanded = true;
+        if (mode !== 'keyboard')
+            bin.setHover(true);
+        banner.expand();
+        bin.setHover(true);
+        bin.setHover(false);
+        assert.ok(banner.expanded && body.visible && actions.visible);
+        banner.destroy();
+    }
+    extension.disable();
+});
+
+test('an alert expiring under the pointer leaves no stale hover callback', () => {
+    const {bin, extension, notify} = session();
+    const first = notify();
+    bin.setHover(true);
+    first.banner.expand();
+    first.banner.destroy();
+    bin.setHover(false);
+    assert.equal(bin.children.length, 0);
+    const next = notify();
+    bin.setHover(true);
+    bin.setHover(false);
+    assert.ok(!next.body.visible && !next.banner.expanded);
+    extension.disable();
 });
 
 test('disabling while compact restores every native element', () => {

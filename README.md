@@ -7,7 +7,7 @@ O GNotify Island mostra cada aviso em uma pequena ilha abaixo do relógio. À pr
   <img src="docs/aviso.webp" alt="Ícone do Calendário, título Reunião em 10 minutos e botão de fechar">
 </picture>
 
-**Passe o ponteiro sobre a ilha** para ver o aviso completo e as ações do aplicativo. O botão de fechar fica no mesmo lugar.
+**Passe o ponteiro sobre a ilha** para ver o aviso completo e as ações do aplicativo. Ao retirar o ponteiro, o aviso volta a uma linha. Enquanto estiver na tela, você pode expandi-lo de novo.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/acoes-claro.webp">
@@ -42,7 +42,7 @@ gnome-extensions enable gnotify-island@rtosta.com
 
 ## Experimentar
 
-Com o modo **Não perturbe** desligado, envie um lembrete de teste pelo terminal. Passe o ponteiro sobre o aviso para ver os detalhes.
+Com o modo **Não perturbe** desligado, envie um lembrete de teste pelo terminal. Passe o ponteiro sobre o aviso e depois retire-o para ver a ilha encolher.
 
 ```sh
 notify-send -a Calendário -i x-office-calendar "Reunião em 10 minutos" "Planejamento da semana · 14h"
