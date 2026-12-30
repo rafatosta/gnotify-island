@@ -6,7 +6,7 @@ uuid='gnotify-island@rtosta.com'
 src=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 data=${XDG_DATA_HOME:-"$HOME/.local/share"}
 dest="$data/gnome-shell/extensions/$uuid"
-files=(extension.js metadata.json stylesheet.css stylesheet-dark.css stylesheet-light.css LICENSE)
+files=(extension.js metadata.json stylesheet.css stylesheet-dark.css stylesheet-light.css island-dark.svg island-light.svg LICENSE)
 
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 

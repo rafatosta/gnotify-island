@@ -1,6 +1,6 @@
 # GNotify Island
 
-O GNotify Island dá às notificações do GNOME o formato de uma ilha integrada à barra superior. Você continua vendo o aplicativo, o título, a mensagem e o botão de fechar.
+O GNotify Island dá às notificações do GNOME o formato de uma ilha que se une à barra superior por duas curvas suaves. Você continua vendo o aplicativo, o título, a mensagem e o botão de fechar.
 
 ![Ilustração de um lembrete de reunião abaixo do relógio do GNOME](docs/aviso.webp)
 

@@ -30,8 +30,26 @@ test('only paint the native on-screen banner, without changing layout or input',
             assert.ok(declarations.length);
             for (const declaration of declarations) {
                 assert.match(declaration,
-                    /^(?:background-color:\s*(?:#[0-9a-f]{6}|transparent)|border-radius:\s*[\d.em ]+)$/);
+                    /^(?:background-color:\s*(?:#[0-9a-f]{6}|transparent)|border-image:\s*url\("island-(?:light|dark)\.svg"\) 36|box-shadow:\s*none|border-radius:\s*[\d.em ]+)$/);
             }
         }
     }
+});
+
+test('both themes use the same scalable shoulders, with a matching fallback', () => {
+    const paths = [];
+    for (const theme of ['dark', 'light']) {
+        const css = read('stylesheet-' + theme + '.css');
+        const file = 'island-' + theme + '.svg';
+        assert.ok(css.includes('border-image: url("' + file + '") 36;'));
+        const svg = read(file);
+        assert.ok(svg.includes('viewBox="0 0 80 80"'));
+        const color = css.match(/background-color: (#[0-9a-f]{6});/)[1];
+        assert.ok(svg.includes('fill="' + color + '"'));
+        const path = svg.match(/ d="([^"]+)"/)[1].replace(/\s+/g, ' ');
+        assert.match(path, /^M0 0 H80 C73 0 71 7 71 14 /);
+        assert.match(path, /V14 C9 7 7 0 0 0 Z$/);
+        paths.push(path);
+    }
+    assert.equal(paths[0], paths[1]);
 });

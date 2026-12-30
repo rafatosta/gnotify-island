@@ -19,7 +19,7 @@ if VERSION=49.0 run instalar; then exit 1; fi
 [[ ! -e $target ]]
 for version in 50.5 51.2; do
     VERSION=$version run instalar
-    for file in metadata.json extension.js stylesheet.css stylesheet-dark.css stylesheet-light.css LICENSE; do
+    for file in metadata.json extension.js stylesheet.css stylesheet-dark.css stylesheet-light.css island-dark.svg island-light.svg LICENSE; do
         cmp "$root/$file" "$target/$file"
     done
     run remover
