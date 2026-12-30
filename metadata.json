@@ -1,0 +1,12 @@
+{
+  "uuid": "gnotify-island@rtosta.com",
+  "name": "GNotify Island",
+  "description": "Veja as notificações em uma pequena ilha abaixo do relógio. Passe o ponteiro sobre ela para ver a mensagem e as ações do aplicativo.",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "version": 1,
+  "version-name": "0.1.0",
+  "url": "https://github.com/rafatosta/gnotify-island"
+}

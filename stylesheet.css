@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Adapted from DriveSync GNOME Shell's island for native GNOME banners. */
+#notification-container .notification-banner.gni-host {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    min-height: 0;
+    min-width: 0;
+    width: 0;
+    max-width: 40em;
+}
+
+.gni-island {
+    padding: 0.5em 0.9em 0.8em;
+    border-radius: 0 0 1.4em 1.4em;
+}
+
+.gni-pill {
+    spacing: 0.5em;
+    padding: 0 0.3em;
+    max-width: 23em;
+    font-weight: bold;
+}
+
+.gni-icon { icon-size: 1.09em; }
+.gni-arrow { icon-size: 0.92em; color: rgba(255, 255, 255, 0.72); }
+.gni-light .gni-arrow { color: rgba(0, 0, 0, 0.72); }
+
+.gni-details {
+    min-width: 19em;
+    max-width: 30em;
+}
+
+.gni-host .gni-details .message-header,
+.gni-host .gni-details .event-time,
+.gni-host .gni-details .message-close-button,
+.gni-host .gni-details .message-box,
+.gni-host .gni-details .notification-button {
+    color: inherit;
+}
+
+.gni-host .gni-details .notification-button {
+    border-radius: 1.2em;
+    background-color: rgba(128, 128, 128, 0.30);
+}
+
+.gni-host .gni-details .notification-buttons-bin { spacing: 0.5em; }
+.gni-host .gni-details .notification-button:hover,
+.gni-host .gni-details .notification-button:focus,
+.gni-host .gni-details .message-close-button:hover {
+    background-color: rgba(145, 145, 145, 0.5);
+}
