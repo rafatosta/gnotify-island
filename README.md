@@ -2,13 +2,19 @@
 
 O GNotify Island dá às notificações do GNOME o formato de uma ilha que se une à barra superior por duas curvas suaves. Você continua vendo o aplicativo, o título, a mensagem e o botão de fechar.
 
-![Ilustração de um lembrete de reunião abaixo do relógio do GNOME](docs/aviso.webp)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/aviso-claro.webp">
+  <img src="docs/aviso.webp" alt="Notificação do Calendário com um lembrete de reunião abaixo do relógio">
+</picture>
 
 Passe o ponteiro sobre o aviso para ver mais detalhes e as ações que o aplicativo oferece.
 
-![Ilustração do mesmo lembrete com as ações Adiar e Abrir](docs/acoes.webp)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/acoes-claro.webp">
+  <img src="docs/acoes.webp" alt="Lembrete de reunião expandido com os botões Adiar e Abrir">
+</picture>
 
-*Imagens ilustrativas. A aparência e as ações disponíveis variam conforme o tema e o aplicativo.*
+*Prévias ilustrativas dos temas claro e escuro. Os botões disponíveis dependem do aplicativo.*
 
 **Só o visual muda.** O GNOME continua decidindo quando o aviso aparece, por quanto tempo fica na tela e como ele se expande. Seus atalhos, sons, histórico e preferências de **Não perturbe** continuam valendo.
 
